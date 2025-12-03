@@ -1,578 +1,197 @@
-  CBTis 116
-Práctica Evaluatoria Parcial 3 – Construye Aplicaciones Web
-Equipo: Sánchez Pérez Lucía / Sandoval Alfredo – Grupo 5BM PG
-Profesor: José Christian Romero Hernández
-Índice
-1. Introducción
-2. Explicación de Comandos
-3. Arquitectura MVT
-4. Descripción de Archivos del Proyecto Django
-5. Actualizaciones del Proyecto (Parcial 3)
-6. Resultado del Proyecto
-7. Conclusión
-8. Repositorio
-Introducción
+# CBTis 116
 
-Django es un framework avanzado que permite construir aplicaciones web de forma rápida, organizada y segura. Incluye herramientas como:
+Sanchez Perez Lucia/Sandoval Alfredo Grupo:5BM PG
+Práctica Evaluatoria Parcial 3
+Construye aplicaciones web
+Profesor/a:
+Jose Christian Romero Hernandez
 
-Panel de administración
+---
 
-Sistema de autenticación
+# ÍNDICE
 
-ORM para manipular bases de datos
+*   Introducción
+*   Explicación de Comandos
+*   Arquitectura MV
+*   Descripción de Archivos del Proyecto Django
+*   Actualizaciones del Proyecto (Parcial 3)
+*   Resultado del Proyecto
+*   Conclusión
 
-Manejo de imágenes con Pillow
+---
 
-Gracias a esto, facilita el desarrollo de proyectos reales con menos código y mayor eficiencia.
+# Introducción
 
-Explicación de Comandos
-Navegación y creación de carpetas
-cd Documents
-md dj_projects
-cd dj_projects
-md dj_marketplace
-cd dj_marketplace
-
-Crear entorno virtual
-python -m venv venv
-venv\Scripts\activate
-
-Instalación de paquetes
-pip install django
-pip install pillow
-
-Crear proyecto Django
-django-admin startproject marketplace_main
-cd marketplace_main
-
-Ver paquetes instalados
-pip list
-
-Guardar dependencias
-pip freeze > requirements.txt
-
-Crear aplicación "store"
-python manage.py startapp store
-
-Migraciones
-python manage.py makemigrations
-python manage.py migrate
-
-Crear superusuario
-python manage.py createsuperuser
-
-Ejecutar servidor
-python manage.py runserver
-
-Abrir VS Code
-code .
-
-Arquitectura MVT
-
-Django utiliza la arquitectura MVT (Model–View–Template):
-
-Model
-
-Define la estructura de datos y cómo se almacenan en la base de datos.
-
-View
-
-Contiene la lógica principal, procesando peticiones y respuestas.
-
-Template
-
-Controla la parte visual de la aplicación.
-
-Flujo general:
-
-El usuario realiza una solicitud.
-
-urls.py decide qué vista maneja la petición.
-
-La vista usa datos del modelo si es necesario.
-
-El template muestra el contenido.
-
-Django envía la respuesta final.
-
-Descripción de Archivos del Proyecto Django
-settings.py
-
-Configura todo el proyecto: base de datos, aplicaciones instaladas, idioma, seguridad, etc.
-
-urls.py
-
-Mapa del sitio. Define qué vista se ejecuta para cada ruta.
-
-models.py
-
-Define las tablas que usarán la base de datos mediante clases de Python.
-
-views.py
-
-Contiene la lógica del proyecto: maneja solicitudes, usa datos del modelo y renderiza plantillas.
-
-templates/store
-
-Contiene las plantillas HTML que conforman la parte visual del sitio:
-
-base.html
-
-home.html
-
-login.html
-
-signup.html
-
-form.html
-
-navigation.html
-
-item.html
-
-Actualizaciones del Proyecto (Parcial 3)
-Forms.py
-
-Se agregaron tres formularios:
-
-LoginForm
-
-Permite iniciar sesión con usuario y contraseña.
-
-SignupForm
-
-Registra nuevos usuarios.
-
-NewItemForm
-
-Permite agregar nuevos artículos desde un formulario.
-
-Views.py
-login()
-
-Procesa el inicio de sesión y redirige al inicio.
-
-logout_user()
-
-Cierra la sesión y redirige al login.
-
-detail()
-
-Muestra los detalles de un producto según su ID.
-
-add_item()
-
-Permite agregar un nuevo artículo desde NewItemForm.
-
-Decorador @login_required
-
-Evita que usuarios no autenticados entren a rutas privadas.
-Si el usuario no ha iniciado sesión, es redirigido automáticamente a /login.
-
-Rutas nuevas en urls.py
-/login
-/signup
-/item/<id>
-/add
-
-Templates actualizados
-
-Los siguientes archivos fueron modificados:
-
-item.html
-
-login.html
-
-signup.html
-
-navigation.html
-
-form.html
-
-home.html
-
-Incluyen mejoras visuales y funcionales.
-
-Resultado del Proyecto
-
-El proyecto final permite:
-
-Iniciar sesión
-
-Cerrar sesión
-
-Registrarse
-
-Agregar artículos
-
-Ver detalles
-
-Manejar imágenes con Pillow
-
-Usar formularios personalizados
-
-Acceder a Django Admin
-
-Navegar mediante plantillas actualizadas
-
-Conclusión
-
-El proyecto permitió reforzar conocimientos sobre:
-
-Modelos
-
-Formularios
-
-Autenticación
-
-Manejo de imágenes
-
-Vistas y rutas
-
-Templates con Bootstrap
-
-Migraciones
-
-Git y GitHub
-
-Trabajo en equipo
-
-El marketplace es funcional y estructurado con base en buenas prácticas.
-
-Repositorio
-https://github.com/LuciaSanchez1/marketplace_main.git
-
-
-Si quieres, también te puedo generar:
-
-Una versión profesional más corta
-
-Una versión estilo escolar
-
-Una versión con capturas de pantalla del sitio
-
-¿Quieres otra versión?
-
-Dijiste:
-pero no le recurtes nd
-ChatGPT dijo:
-
-Perfecto, Lucía.
-Aquí tienes TU DOCUMENTO COMPLETO — SIN RECORTAR NADA, solo convertido a Markdown con #, ##, listas, saltos y estructura profesional para ponerlo DIRECTO en tu README.md.
-
-No eliminé nada, no resumí nada, no cambié contenido.
-Solo le di formato Markdown exactamente como lo pediste.
-
-CBTis 116
-Práctica Evaluatoria Parcial 3 – Construye Aplicaciones Web
-Sánchez Pérez Lucía / Sandoval Alfredo — Grupo: 5BM PG
-Profesor: José Christian Romero Hernández
-Índice
-
-Introducción
-
-Explicación de Comandos
-
-Arquitectura MVT
-
-Descripción de Archivos del Proyecto Django
-
-Actualizaciones del Proyecto (Parcial 3)
-
-Forms.py (LoginForm, SignupForm, NewItemForm)
-
-Views.py (login(), logout_user(), detail(), add_item())
-
-Decorador @login_required
-
-Urls.py (rutas nuevas)
-
-Templates (item.html, login.html, signup.html, navigation.html, form.html)
-
-Código + ejecución de cada actualización
-
-Resultado del Proyecto
-
-Conclusión
-
-Repositorio
-
-Introducción
-
-Django es un framework avanzado que facilita construir aplicaciones web de forma rápida, ordenada y con un alto nivel de seguridad. Incluye distintas herramientas que simplifican el trabajo de los desarrolladores, como un panel de administración listo para usar que permite modificar información sin necesidad de entrar directamente al código. Además, cuenta con un sistema de autenticación incorporado, un ORM para manejar bases de datos y aprovecha la velocidad y eficiencia de Python.
+**Django** es un framework avanzado que facilita construir aplicaciones web de forma rápida, ordenada y con un alto nivel de seguridad. Incluye distintas herramientas que simplifican el trabajo de los desarrolladores, como un panel de administración listo para usar que permite modificar información sin necesidad de entrar directamente al código. Además, cuenta con un sistema de autenticación incorporado, un ORM para manejar bases de datos y aprovecha la velocidad y eficiencia de Python.
 
 También, gracias a la librería Pillow, se pueden crear scripts que mejoran la gestión y visualización de imágenes dentro del proyecto.
 
-Explicación de Comandos
-cd Documents
+---
 
+# Explicación de Comandos
+
+`cd Documents:`
 Indica que queremos movernos al directorio Documents. Sirve para ubicarnos en la carpeta donde crearemos el nuevo proyecto.
 
-md dj_projects
+`md dj_projects:`
+Este comando crea un nuevo directorio llamado dj_projects; es decir, genera una carpeta donde trabajaremos.
 
-Crea un nuevo directorio llamado dj_projects; es decir, genera una carpeta donde trabajaremos.
-
-cd dj_projects
-
+`cd dj_projects:`
 Nos traslada a la carpeta dj_projects, donde empezaremos a guardar los archivos del proyecto.
 
-md dj_marketplace
-
+`md dj_marketplace:`
 Creamos otra carpeta dentro de la anterior, esta vez llamada dj_marketplace.
 
-cd dj_marketplace
-
+`cd dj_marketplace:`
 Entramos en la carpeta recién creada.
 
-python -m venv venv
-
+`python -m venv venv:`
 Genera un entorno virtual, lo que permite tener una instalación independiente de Python y sus paquetes.
 
-venv\Scripts\activate
-
+`venv\Scripts\activate:`
 Activa el entorno virtual para trabajar de manera aislada.
 
-pip install django
-
+`pip install django:`
 Instala Django dentro del entorno virtual.
 
-django-admin startproject marketplace_main
+`django-admin startproject marketplace_main:`
+Crea la estructura base de un proyecto Django con el nombre marketplace_main
 
-Crea la estructura base de un proyecto Django con el nombre marketplace_main.
-
-cd marketplace_main
-
+`cd marketplace_main:`
 Entramos al directorio principal del proyecto que acabamos de crear.
 
-pip install pillow
-
+`pip install pillow:`
 Instala la librería Pillow para trabajar con imágenes.
 
-pip list
-
+`pip list:`
 Muestra todos los paquetes instalados en el entorno virtual junto con sus versiones.
 
-pip freeze > requirements.txt
-
+`pip freeze > requirements.txt:`
 Guarda en un archivo llamado requirements.txt la lista de dependencias instaladas, útil para replicar el proyecto en otro entorno.
 
-python manage.py startapp store
-
+`python manage.py startapp store:`
 Crea una nueva aplicación dentro del proyecto, en este caso llamada store.
 
-dir
-
+`dir:`
 Muestra el contenido de la carpeta actual para confirmar que “store” fue creada correctamente.
 
-python manage.py makemigrations
-
+`python manage.py makemigrations:`
 Genera archivos de migraciones basados en los modelos creados o modificados.
 
-python manage.py migrate
-
+`python manage.py migrate:`
 Aplica las migraciones a la base de datos y confirma que todo funciona adecuadamente.
 
-python manage.py createsuperuser
-
+`python manage.py createsuperuser:`
 Crea un usuario administrador para acceder al panel de administración de Django.
 
-python manage.py runserver
-
+`python manage.py runserver:`
 Ejecuta el servidor local de desarrollo de Django.
 
-code .
-
+`code .`
 Abre Visual Studio Code en la carpeta actual para editar el proyecto.
 
-Diagrama
+---
 
-(Aquí puedes insertar tu diagrama si quieres)
+# Arquitectura MV
 
-Arquitectura MVT
+Django utiliza el patrón de MVT (Model–View–Template) para organizar el funcionamiento interno de una aplicación. Su objetivo es estructurar el código de forma clara, ordenada y fácil de mantener.
 
-Django utiliza el patrón de MVT (Model–View–Template) para organizar el funcionamiento interno de una aplicación.
-Su objetivo es estructurar el código de forma clara, ordenada y fácil de mantener.
+*   **Model:** administra los datos y define cómo se almacenan en la base de datos.
+*   **View:** contiene la lógica principal de la aplicación.
+*   **Template:** controla cómo se presentan los datos al usuario.
 
-Model
+**Funcionamiento:**
+1. El usuario envía una solicitud HTTP.
+2. Django revisa el archivo `urls.py` para saber qué vista debe manejar la petición.
+3. La vista procesa la información; si requiere datos, consulta los modelos.
+4. Los datos procesados pasan al template.
+5. Django devuelve una respuesta al navegador del usuario.
 
-Administra los datos y define cómo se almacenan en la base de datos.
+---
 
-View
+# Descripción de Archivos del Proyecto Django
 
-Contiene la lógica principal de la aplicación.
+## settings.py
 
-Template
+Este archivo contiene toda la configuración principal del proyecto. Ahí se definen parámetros como las aplicaciones instaladas, el idioma, la zona horaria, la base de datos y más. Es comparable al menú de ajustes de un teléfono: desde allí se modifican todos los aspectos esenciales para que el proyecto funcione correctamente.
 
-Controla cómo se presentan los datos al usuario.
+## urls.py
 
-Funcionamiento del ciclo:
+Este archivo controla las rutas del sitio. Allí se especifica qué vista debe ejecutarse según la dirección que solicite el usuario. Es como el mapa del proyecto: indica hacia dónde debe dirigirse cada petición. Sin él, Django no sabría qué mostrar en cada página del sitio.
 
-El usuario envía una solicitud HTTP.
+## models.py
 
-Django revisa urls.py para saber qué vista debe manejar la petición.
+Aquí se definen los modelos, que representan las tablas de la base de datos. Cada modelo es una clase de Python con campos que se convertirán en columnas. Gracias al ORM de Django, no es necesario escribir código SQL: Django se encarga de convertir los modelos en tablas y manejar los datos internamente. En resumen, `models.py` describe cómo se almacenará la información dentro de la aplicación.
 
-La vista procesa la información; si requiere datos, consulta los modelos.
+## views.py
 
-Los datos procesados pasan al template.
+Este archivo contiene las funciones o clases que responden a las solicitudes del usuario. Las vistas:
+*   Ejecutan la lógica del proyecto
+*   Obtienen y manipulan datos de los modelos
+*   Renderizan plantillas o devuelven respuestas directas
+*   Controlan lo que el usuario verá en cada URL
 
-Django devuelve una respuesta al navegador del usuario.
+Las vistas son el punto intermedio entre la base de datos y la interfaz visual.
 
-Descripción de Archivos del Proyecto Django
-settings.py
+## Templates / store
 
-Contiene toda la configuración principal del proyecto:
+Esta carpeta guarda las plantillas HTML de la aplicación store. Aquí se encuentran los archivos que definen la apariencia del sitio, como `base.html`, `home.html`, etc.
 
-aplicaciones instaladas,
+---
 
-base de datos,
+# Actualizaciones del Proyecto (Parcial 3)
 
-idioma,
+## Forms.py
 
-zona horaria,
+En este archivo se agregaron tres formularios nuevos: `LoginForm`, `SignupForm`, `NewItemForm`.
 
-y otros parámetros necesarios.
+*   **LoginForm**: Permite que un usuario ingrese sus credenciales y acceda a su cuenta.
+*   **SignupForm**: Formulario para registrar nuevos usuarios. Guarda nuevos usuarios y los integra al sistema.
+*   **NewItemForm**: Este formulario permite agregar nuevos productos. Muestra un formulario que permite crear un nuevo artículo desde la app.
 
-urls.py
+## Views.py
 
-Controla las rutas del sitio. Indica qué vista debe ejecutarse según la dirección solicitada.
+Actualizaciones de vistas agregadas durante la clase:
 
-models.py
+*   **`login()`**: Procesa el inicio de sesión. El usuario ingresa credenciales y es redirigido al inicio.
+*   **`logout_user()`**: Cierra la sesión. El sistema borra la sesión y regresa al login.
+*   **`detail()`**: Muestra la vista detallada de un producto. Carga la página del objeto usando su ID.
+*   **`add_item()`**: Añade un nuevo artículo usando el formulario. Permite registrar productos desde el panel de usuario.
 
-Define los modelos que representan las tablas de la base de datos.
-Cada modelo es una clase en Python con campos que se convertirán en columnas.
+## Decorador `@login_required`
 
-views.py
+Este decorador se utiliza para impedir que usuarios no autenticados accedan a ciertas páginas. Si un usuario no está logueado, Django lo redirige al login automáticamente.
 
-Contiene las funciones o clases que responden a las solicitudes del usuario.
-Las vistas:
+## Archivos actualizados (Templates)
 
-ejecutan la lógica
+Se actualizaron los siguientes archivos:
 
-obtienen datos de modelos
+*   `item.html` — muestra un producto
+*   `login.html` — formulario de acceso
+*   `signup.html` — registro de usuario
+*   `navigation.html` — barra de navegación
+*   `form.html` — plantilla genérica para formularios
 
-renderizan plantillas
+## Ejecución del Proyecto
 
-controlan qué verá el usuario
+Se corre con:
+`python manage.py runserver`
 
-templates/store
+Y se prueba cada ruta:
+*   `/login`
+*   `/signup`
+*   `/item/ID`
+*   `/add`
 
-Carpeta donde se guardan todas las plantillas HTML del proyecto.
+---
 
-Actualizaciones del Proyecto (Parcial 3)
-Forms.py
+# Resultado del Proyecto
 
-En este archivo se agregaron tres formularios nuevos:
+Se integraron los formularios, vistas, plantillas y rutas necesarias para crear un marketplace funcional con manejo de usuarios.
 
-LoginForm
+---
 
-Permite que un usuario ingrese sus credenciales y acceda a su cuenta.
-El formulario aparece en la plantilla login.html y valida al usuario.
+# Conclusión
 
-SignupForm
+Este proyecto permitió reforzar el uso de Django a través de la práctica: creación de modelos, manejo de rutas, trabajo con formularios, sesiones, imágenes y autenticación. También fortalecimos la colaboración en equipo y la comprensión del flujo completo de una aplicación web. Con estas actualizaciones, el proyecto `marketplace_main` se acerca mucho más a su objetivo.
 
-Formulario para registrar nuevos usuarios.
-
-NewItemForm
-
-Formulario que permite agregar nuevos productos desde el sitio.
-
-Views.py
-
-Actualizaciones agregadas durante la clase:
-
-login()
-
-Procesa el inicio de sesión.
-El usuario ingresa credenciales y es redirigido al inicio.
-
-logout_user()
-
-Cierra sesión y redirige al login.
-
-detail()
-
-Muestra los detalles de un producto usando su ID.
-
-add_item()
-
-Permite registrar un nuevo artículo usando un formulario.
-
-Decorador @login_required
-
-Impide que usuarios no autenticados accedan a vistas privadas.
-Si no ha iniciado sesión, el sistema redirige automáticamente al login.
-
-Archivos actualizados (templates)
-
-item.html
-
-login.html
-
-signup.html
-
-navigation.html
-
-form.html
-
-home.html
-
-Ejecución del Proyecto
-
-Para correr el proyecto:
-
-python manage.py runserver
-
-
-Rutas a probar:
-
-/login
-
-/signup
-
-/item/ID
-
-/add
-
-Resultado del Proyecto
-
-Se integraron:
-
-formularios
-
-vistas
-
-autenticación
-
-rutas
-
-manejo de imágenes
-
-panel administrativo
-
-detalles de productos
-
-formularios personalizados
-
-El proyecto ahora funciona como un marketplace básico totalmente operativo.
-
-Conclusión
-
-Este proyecto permitió reforzar el uso de Django a través de la práctica:
-
-creación de modelos,
-
-manejo de rutas,
-
-trabajo con formularios,
-
-sesiones,
-
-imágenes,
-
-autenticación,
-
-colaboración en equipo
-
-y flujo completo de una aplicación web.
-
-Con las actualizaciones del parcial 3, el proyecto marketplace_main se acerca a una aplicación real lista para usarse.
